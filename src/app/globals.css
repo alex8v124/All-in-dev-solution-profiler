@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme Variables (suffixed with -light) */
+    --background-light: 221 83% 98%; /* #F0F9FF Very light blue */
+    --foreground-light: 222 47% 11%; /* Dark Blue/Black for text */
+    --card-light: 0 0% 100%; /* White cards */
+    --card-foreground-light: 222 47% 11%;
+    --popover-light: 0 0% 100%;
+    --popover-foreground-light: 222 47% 11%;
+    --primary-light: 226 70% 32%; /* #1E3A8A Deep blue */
+    --primary-foreground-light: 0 0% 100%; /* White text on deep blue */
+    --secondary-light: 221 70% 90%; /* Lighter, less saturated blue */
+    --secondary-foreground-light: 226 70% 25%; /* Darker blue for text on secondary */
+    --muted-light: 221 60% 85%; /* Even lighter blue/gray */
+    --muted-foreground-light: 220 25% 45%; /* Softer dark gray */
+    --accent-light: 262 83% 60%; /* #7C3AED Electric purple */
+    --accent_raw_light: 262 83% 60%;
+    --accent-foreground-light: 0 0% 100%; /* White text on purple */
+    --destructive-light: 0 84.2% 60.2%;
+    --destructive-foreground-light: 0 0% 98%;
+    --border-light: 221 50% 80%; /* Light blue/gray border */
+    --input-light: 221 50% 92%;
+    --ring-light: 226 70% 32%; /* Deep blue for rings */
+    --primary_raw_light: 226 70% 32%;
+
+
+    /* Dark Theme (Default when .light class is not present on html) */
+    /* HSL values for the body gradient */
+    --gradient-dark-black-hsl: 0 0% 0%;          /* Negro */
+    --gradient-dark-metallic-blue-hsl: 220 50% 15%; /* Azul Metálico (Más oscuro) */
+    --gradient-dark-deep-purple-hsl: 270 50% 10%; /* Morado Intenso (Más oscuro) */
+
+    /* Core HSL variables for dark theme components (solid colors) */
+    --background: 220 28% 10%; /* Base for components like Dialog, Popover - Kept as a solid dark base */
+    --foreground: 210 40% 95%; /* #ECF2F8 Light cool gray */
+
+    --card: 220 28% 12%; /* #161C24 Slightly lighter charcoal for cards */
+    --card-foreground: 210 40% 95%;
+
+    --popover: 220 30% 10%; /* #12171E */
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 190 90% 55%; /* #1AD9E0 Bright Cyan/Electric Blue */
+    --primary_raw: 190 90% 55%; /* For use in hsla shadows */
+    --primary-foreground: 220 30% 5%; /* Dark text on bright primary */
+
+    --secondary: 220 25% 20%; /* #293240 Muted dark blue/gray for secondary elements */
+    --secondary-foreground: 210 40% 85%; /* #C9D6E2 Lighter gray for text on secondary */
+
+    --muted: 220 20% 15%; /* #1D232B Even darker for muted backgrounds */
+    --muted-foreground: 210 30% 65%; /* #8FA3B8 Softer gray for muted text */
+
+    --accent: 290 80% 65%; /* #C54FF2 Vibrant Magenta/Purple */
+    --accent_raw: 290 80% 65%; /* For use in hsla shadows */
+    --accent-foreground: 0 0% 100%; /* White text on accent */
+
+    --destructive: 0 70% 55%; /* #ED4C4C Adjusted destructive for dark mode */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 25%; /* #333E4F Darker border */
+    --input: 220 20% 22%; /* #2B3544 Darker input background */
+    --ring: 190 90% 55%;   /* Primary color for focus rings */
+
+    --radius: 0.75rem;
+    --chart-1: 190 80% 60%;
+    --chart-2: 290 75% 70%;
+    --chart-3: 220 40% 50%;
+    --chart-4: 30 80% 65%;
+    --chart-5: 120 50% 55%;
+
+    --sidebar-background: 220 28% 10%; /* Slightly darker than cards */
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 190 90% 55%;
+    --sidebar-primary-foreground: 220 30% 5%;
+    --sidebar-accent: 290 80% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 20% 25%;
+    --sidebar-ring: 190 90% 55%;
+
+    /* New shadow color variables that adapt to theme */
+    --shadow-primary-glow: hsla(var(--primary_raw), 0.3);
+    --shadow-accent-glow-30: hsla(var(--accent_raw), 0.3);
+    --shadow-accent-glow-40: hsla(var(--accent_raw), 0.4);
+  }
+
+  .light { /* Overrides for light theme */
+    --background: var(--background-light);
+    --foreground: var(--foreground-light);
+    --card: var(--card-light);
+    --card-foreground: var(--card-foreground-light);
+    --popover: var(--popover-light);
+    --popover-foreground: var(--popover-foreground-light);
+    --primary: var(--primary-light);
+    --primary_raw: var(--primary_raw_light);
+    --primary-foreground: var(--primary-foreground-light);
+    --secondary: var(--secondary-light);
+    --secondary-foreground: var(--secondary-foreground-light);
+    --muted: var(--muted-light);
+    --muted-foreground: var(--muted-foreground-light);
+    --accent: var(--accent-light);
+    --accent_raw: var(--accent_raw_light);
+    --accent-foreground: var(--accent-foreground-light);
+    --destructive: var(--destructive-light);
+    --destructive-foreground: var(--destructive-foreground-light);
+    --border: var(--border-light);
+    --input: var(--input-light);
+    --ring: var(--ring-light);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    /* Default body background (for dark theme) - Updated to Black -> Metallic Blue -> Deep Purple */
+    background: linear-gradient(135deg, hsl(var(--gradient-dark-black-hsl)) 0%, hsl(var(--gradient-dark-metallic-blue-hsl)) 50%, hsl(var(--gradient-dark-deep-purple-hsl)) 100%);
+    @apply text-foreground font-body antialiased;
+  }
+  /* When .light class is on html, override body background */
+  .light body {
+     background: hsl(var(--background-light)); /* Use the solid light background color */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+/* Animation for text gradient */
+@keyframes text-gradient {
+  to {
+    background-position: 200% center;
+  }
+}
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: text-gradient 3s linear infinite;
+}
+
